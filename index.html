@@ -32,7 +32,7 @@ h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:900;lett
 .prog b{font-size:clamp(36px,6vw,52px);line-height:1}
 .prog span{color:var(--mute);font-size:14px;line-height:1.3;padding-bottom:4px}
 </style>
-<div class="wrap">
+<div class="wrap home">
 <header>
   <div><h1>期末复习日程</h1><p class="sub">12月6日 — 12月22日 · 三门考试</p></div>
   <div class="prog"><b class="num" id="pct">0%</b><span id="cnt">已完成</span></div>
@@ -58,7 +58,7 @@ h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:900;lett
 .ex p{margin:0;font-size:14px;color:var(--mute)}
 @media(max-width:640px){.strip{grid-template-columns:repeat(9,minmax(0,1fr))}.exams{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="wrap">
+<div class="wrap home">
   <div class="strip" id="strip"></div>
   <div class="legend"><span><i style="background:var(--econ)"></i>ECON105</span><span><i style="background:var(--jour)"></i>JOUR204 法律</span><span><i style="background:var(--fin)"></i>FIN245</span><span>实心格 = 考试日 · 黑框 = 今天</span></div>
   <div class="exams">
@@ -76,7 +76,7 @@ h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:900;lett
 .chip:focus-visible,.cell:focus-visible,.ck:focus-visible{outline:3px solid var(--econ);outline-offset:2px}
 .reset{margin-left:auto;background:none;border:0;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;min-height:40px}
 </style>
-<div class="bar2"><div class="wrap chips" id="chips">
+<div class="bar2 home"><div class="wrap chips" id="chips">
   <button class="chip" data-f="all" aria-pressed="true">全部</button>
   <button class="chip" data-f="econ" aria-pressed="false">ECON105</button>
   <button class="chip" data-f="jour" aria-pressed="false">JOUR204</button>
@@ -113,15 +113,53 @@ h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:900;lett
 .kp ul{margin:0;padding-left:20px}
 .kp li{margin:3px 0;font-size:14.5px;line-height:1.5}
 .kp .f{font-family:"Cambria Math",Cambria,Georgia,serif;background:var(--soft);padding:1px 5px;border-radius:4px;white-space:normal}
+.golink{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;background:var(--bg)}
+.golink span{font-weight:500;font-size:13px;color:var(--mute)}
+.golink:hover{border-color:var(--ink)}
+.golink:focus-visible,.back:focus-visible,.dnav a:focus-visible,.qa summary:focus-visible{outline:3px solid var(--econ);outline-offset:2px}
+body.dayview .home{display:none}
+#dv{padding-top:20px;padding-bottom:56px}
+.dtop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
+.back,.dnav a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
+.dnav{display:flex;gap:8px}
+.dnav a[aria-disabled=true]{opacity:.35;pointer-events:none}
+.dh{margin:22px 0 4px;font-size:clamp(30px,5vw,44px);line-height:1.05}
+.dsub{color:var(--mute);margin:0 0 6px}
+.dtasks{margin:12px 0 4px;padding:0;list-style:none}
+.dtasks li{padding:6px 0 6px 12px;border-left:4px solid;margin:6px 0;font-size:15px}
+.sec{margin-top:28px}
+.sec>h2{font-size:22px;margin:0 0 4px}
+.sec>p{color:var(--mute);margin:0 0 10px;font-size:14px}
+.kb{border-top:4px solid;padding:12px 0 4px;margin-top:14px}
+.kb h3{margin:0 0 6px;font-size:16px}
+.kb ul{margin:0;padding-left:20px}
+.kb li{margin:4px 0;font-size:15px;line-height:1.55}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;background:var(--soft);padding:1px 5px;border-radius:4px}
+.qc{border:1.5px solid var(--line);border-left:5px solid;border-radius:8px;padding:14px 16px;margin:14px 0;background:var(--bg)}
+.qt{font-size:13px;color:var(--mute);margin-bottom:6px}
+.qt b{margin-right:8px}
+.qq{font-size:16px;line-height:1.55;margin:0}
+.qo{margin:8px 0 0;padding:0;list-style:none}
+.qo li{margin:4px 0;font-size:15px}
+.qa{margin-top:10px;border-radius:6px;background:var(--soft)}
+.qa summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:8px 12px;font-weight:700;font-size:14px;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:'▸';margin-right:8px}
+.qa[open] summary::before{content:'▾'}
+.qa .in{padding:0 12px 12px;font-size:15px;line-height:1.6}
+.qa .ans{white-space:pre-line;margin:0 0 8px}
+.qa .why{margin:0;padding-top:8px;border-top:1px dashed var(--line)}
+.qa .why b,.qa .ans b{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
 .empty{color:var(--mute);padding:40px 0;text-align:center}
 .foot{color:var(--mute);font-size:13px;padding:28px 0 48px}
 @media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);gap:10px}.dt{display:flex;align-items:baseline;gap:10px}.dt b{font-size:28px}.dt em{margin:0}}
 </style>
-<div class="wrap">
+<div class="wrap home">
   <div id="list"></div>
   <p class="foot">勾选只保存在这个浏览器里。考试范围和题型来自 Moodle 上的课程页、老师公告和复习资料（12月6日查看）。</p>
 </div>
 
+<main class="wrap" id="dv" hidden></main>
 <script>
 {
 const C={econ:'var(--econ)',jour:'var(--jour)',fin:'var(--fin)',rest:'var(--rest)'};
@@ -165,6 +203,51 @@ const K={
  21:[['fin','考前检查',['计算器的 ln、xʸ 键；资料按章节贴标签','D₀ 还是 D₁；用市值不用账面值；只有债务成本要税后']]],
  22:[['fin','考场顺序',['先做 B 部分必答的 WACC，再在 C 里三选二（Ch.9 和 Ch.13 最机械）','每题写结论句：买或不买、接受或拒绝、选哪个项目']]]
 };
+const Q={
+ 6:[{s:'econ',t:'Part I 计算 (5 marks)',q:'A sample of 49 customers has mean spend HK$72; past records give σ = 14. Construct a 95% confidence interval for the mean and interpret it in one sentence.',a:'SE = 14/√49 = 2；72 ± 1.96 × 2 = 72 ± 3.92 → (68.08, 75.92)。',x:'先写公式 {x̄ ± z·σ/√n} 再代数。解释句：We are 95% confident that the true mean weekly spend lies between HK$68.08 and HK$75.92. 解释句本身有分，不能漏。'}],
+ 7:[{s:'econ',t:'Section A MC (2 marks)',q:'The derivative of y = (3x² + 1)⁵ is',o:['(A) 5(3x² + 1)⁴','(B) 30x(3x² + 1)⁴','(C) 6x(3x² + 1)⁵','(D) 15x²(3x² + 1)⁴'],a:'B',x:'链式法则：外层 5(3x²+1)⁴ × 内层导数 6x = 30x(3x²+1)⁴。A 漏乘内层导数，是最常见的错。'},
+  {s:'econ',t:'Part I 计算 (5 marks)',q:'A firm has TR = 90Q − 2Q² and TC = Q² + 30Q + 100. Find the profit-maximising output, verify the second-order condition, and state the price and the profit.',a:'π = −3Q² + 60Q − 100；dπ/dQ = −6Q + 60 = 0 → Q = 10；d²π/dQ² = −6 < 0 → maximum；P = TR/Q = 90 − 2(10) = 70；π = −300 + 600 − 100 = 200。',x:'评分点：写出 π 函数（1）、一阶条件（1）、二阶检验（1，复习资料说这一分单独给）、价格（1）、利润（1）。价格要代回 TR/Q 即需求曲线，不是代进 MC。'},
+  {s:'econ',t:'Part I 计算 (5 marks)',q:'Evaluate ∫₂⁴ (3x² − 2x) dx.',a:'[x³ − x²] 从 2 到 4 = (64 − 16) − (8 − 4) = 48 − 4 = 44。',x:'先求原函数 x³ − x²（指数加一再除），再用上限值减下限值。定积分不用写 + C。'},
+  {s:'econ',t:'Part I 计算 (5 marks)',q:'A graduate can repay HK$2,000 at the end of each year for 3 years. The bank charges 8% a year compounded annually [(1.08)⁻³ = 0.7938]. How much can she borrow today, and how much interest will she pay in total?',a:'PV = 2,000 × (1 − 0.7938)/0.08 = 2,000 × 2.5775 = HK$5,155；利息 = 6,000 − 5,155 = HK$845。',x:'这是普通年金现值 {PV = C[1 − (1+r)⁻ⁿ]/r}。总利息 = 总还款 − 借款额。题目给了 (1.08)⁻³，直接用，不用自己算。'}],
+ 8:[{s:'econ',t:'Section A MC (2 marks)',q:'For z = x³y² + 4xy, the cross partial z_xy is',o:['(A) 6x²y + 4','(B) 3x²y² + 4y','(C) 6xy² + 4','(D) 2x³y + 4x'],a:'A',x:'先对 x 求导：zₓ = 3x²y² + 4y；再对 y 求导：6x²y + 4。B 是 zₓ，D 是 z_y。'},
+  {s:'econ',t:'Part II 结构题 (part, 6 marks)',q:'Use the method of Lagrange multipliers to maximise U = 2xy subject to 3x + 6y = 72. State λ and say in one sentence what it means.',a:'L = 2xy + λ(72 − 3x − 6y)；∂L/∂x: 2y = 3λ；∂L/∂y: 2x = 6λ → x = 3λ，y = 1.5λ；代入约束 9λ + 9λ = 72 → λ = 4；x = 12，y = 6，U = 144。λ = 4：预算多 1 元，最大效用约增加 4。',x:'三个一阶条件都要写。λ 的解释必须用题目语境写一句英文：If the budget rose by $1, maximum utility would rise by about 4. 漏写解释会扣分。'},
+  {s:'econ',t:'Part I 计算 (5 marks)',q:'Find the determinant of the matrix with rows (2, 0, 1), (1, 3, 2), (1, 1, 1). Does it have an inverse?',a:'det = 2(3·1 − 2·1) − 0(1·1 − 2·1) + 1(1·1 − 3·1) = 2 − 0 − 2 = 0 → 奇异矩阵，没有逆矩阵。',x:'按第一行展开，符号 + − +。第二项系数是 0 可以直接写 0。行列式为 0 → 无逆、方程组没有唯一解，这句结论要写。'},
+  {s:'econ',t:'Part I 计算 (5 marks)',q:'Using the inverse matrix, solve 4x + 3y = 18 and x + y = 5.',a:'A = [[4,3],[1,1]]，det = 4 − 3 = 1；A⁻¹ = [[1, −3], [−1, 4]]；x = 1(18) − 3(5) = 3；y = −1(18) + 4(5) = 2。',x:'2×2 逆矩阵：主对角互换、副对角变号、再除以行列式。最后代回检验：4(3) + 3(2) = 18 ✓。'}],
+ 9:[{s:'econ',t:'Part I 计算 (5 marks)',q:'Battery life is normal with mean 500 hours and SD 40 hours. Find (a) P(life < 440); (b) P(460 < life < 580).',a:'(a) z = −1.5 → 0.5 − 0.4332 = 0.0668；(b) z = −1.0 → 0.3413，z = 2.0 → 0.4772，两侧相加 = 0.8185。',x:'先画图标阴影（老师要求）。(a) 是左尾：0.5 减表值。(b) 两点在均值两侧，所以相加。'},
+  {s:'econ',t:'Part I 计算 (5 marks)',q:'A sample of 64 has mean 52; σ = 8. Construct a 95% confidence interval for μ.',a:'SE = 8/8 = 1；52 ± 1.96 → (50.04, 53.96)。',x:'σ 已知用 z。写一句解释：We are 95% confident μ lies between 50.04 and 53.96.'},
+  {s:'econ',t:'Part II 结构题 (part, 6 marks)',q:'A maker claims its batteries last at least 20 hours. A sample of 16 has mean 18.8 hours and s = 2.4 hours. Test the claim at α = .05 using the five steps.',a:'H₀: μ ≥ 20，H₁: μ < 20；左尾 t 检验，df = 15，临界值 −1.753；t = (18.8 − 20)/(2.4/4) = −2.00；−2.00 < −1.753 → 拒绝 H₀：有证据显示平均寿命少于 20 小时，厂商说法不成立。',x:'「至少」放在 H₀，所以是单尾。σ 未知、小样本 → t，自由度 n − 1。结论要用题目情境写，不能只写 reject H₀。'},
+  {s:'econ',t:'Part I 计算 (5 marks)',q:'A seed company says flower colours appear in the ratio 1 : 2 : 1. Of 200 plants, 40, 110 and 50 were observed. Test at the 5% level.',a:'期望 50、100、50；χ² = (40−50)²/50 + (110−100)²/100 + (50−50)²/50 = 2 + 1 + 0 = 3.00；df = 2，临界值 5.991 → 不拒绝 H₀：数据符合 1:2:1。',x:'期望值按比例：200 × 1/4、2/4、1/4。拟合优度自由度 = 类别数 − 1。卡方永远右尾。'}],
+ 10:[{s:'econ',t:'Part II 结构题 (part, 5 marks)',q:'Four training methods were compared using 24 trainees, 6 per method. SSB = 90 and SSW = 200. Construct the ANOVA table, test at the 5% level whether the mean scores are equal, and state the share of variation explained.',a:'组间：SS 90，df 3，MS 30；组内：SS 200，df 20，MS 10；合计：SS 290，df 23。F = 30/10 = 3.00 < F(3,20) = 3.098 → 不拒绝 H₀。解释比例 = 90/290 = 31.0%。',x:'df：组间 k − 1 = 3，组内 n − k = 20。F 用 MS 不用 SS。这题 3.00 很接近临界值 3.098，要看清楚再下结论。'},
+  {s:'econ',t:'Part I 计算 (5 marks)',q:'Fund A: s = 12% over 13 months; Fund B: s = 8% over 11 months. Test at the 5% level whether Fund A is more volatile.',a:'H₀: σ_A² ≤ σ_B²，H₁: σ_A² > σ_B²；F = 12²/8² = 144/64 = 2.25；df (12, 10)，临界值 2.913；2.25 < 2.913 → 不拒绝：没有足够证据说 A 波动更大。',x:'方差比较用 F，大的方差放分子；自由度 (n₁ − 1, n₂ − 1)。记得平方：用的是方差不是标准差。'},
+  {s:'econ',t:'Part I 计算 (5 marks)',q:'For 12 pairs, Sₓₓ = 25, S_yy = 100, Sₓy = 30. Find r and r², test whether the correlation differs from zero, and state one conclusion the test does not license.',a:'r = 30/√(25 × 100) = 0.6，r² = 0.36；t = 0.6√10/√0.64 = 1.897/0.8 = 2.37 > 2.228（df 10，双尾）→ 拒绝 H₀：相关显著。但不能说明 x 导致 y（相关不等于因果）。',x:'t 的自由度是 n − 2。最后一句「不能推出因果」是 EX2 同类题的得分点。'}],
+ 11:[{s:'econ',t:'Section A MC (2 marks)',q:'A Type II error is',o:['(A) rejecting a true H₀','(B) failing to reject a false H₀','(C) rejecting a false H₀','(D) using α instead of β'],a:'B',x:'Type I = 错拒真 H₀（概率 α）；Type II = 没拒绝假 H₀（概率 β）。'},
+  {s:'econ',t:'Section A MC (2 marks)',q:'Which test compares the means of three or more groups?',o:['(A) Chi-square goodness of fit','(B) Two-sample t test','(C) One-factor ANOVA','(D) Correlation t test'],a:'C',x:'三组以上均值比较用 ANOVA；卡方用于计数（频数）数据。'}],
+ 12:[{s:'jour',t:'Section A MC',q:'Which court in Hong Kong holds criminal jury trials?',o:['(A) Magistrates’ Courts','(B) District Court','(C) Court of First Instance','(D) Court of Final Appeal'],a:'C',x:'陪审团只在原讼法庭。看到题目说裁判法院或区域法院有陪审团，就是事实错误，问答题里要指出来（Review Questions 两题都有这个陷阱）。'},
+  {s:'jour',t:'Section A MC',q:'An article is classified as Class II by the Obscene Articles Tribunal. Which is correct?',o:['(A) It may not be published at all','(B) It may be published only in a sealed wrapper with a warning notice, not to under-18s','(C) It may be published freely','(D) Possessing it is an offence'],a:'B',x:'第 II 类 = 不雅：s.24(1) 密封包装加警告，不得向未满 18 岁人士发布。第 III 类 = 淫秽，禁止发布。只是管有不犯法（陈冠希事件中警方说错了）。'},
+  {s:'jour',t:'Section B 问答题（按老师评分要求作答）',q:'Kong Weekly, an online magazine, publishes at 8 am an article saying property developer Dr Lee “bribed a Town Planning Board member”, based on an anonymous WhatsApp tip. The reporter emailed Dr Lee’s company general inbox at 6 pm the night before. The article ends: “Dr Lee is, in my view, a crook.” Advise Dr Lee.',a:'结论先行：Dr Lee 有很强的诽谤诉讼理由；属实、公允评论、传统有限度特权、Reynolds 抗辩都很可能不成立。\n① 含义：“bribed” = 指控刑事罪行，会令正常思考的人看低他 → 具诽谤性。\n② 指向：点名。③ 发布：网上发表，一句话带过。④ 被告：记者、编辑、Kong Weekly。\n⑤ 属实：只有匿名消息，无法证明。\n⑥ 公允评论：“crook” 是评论，但建立在未证实（可能失实）的事实上；“in my view” 不能把失实的事实变成评论（Cheng v Tse Wai Chun [2000] 3 HKLRD 418）。\n⑦ 传统有限度特权：向公众发布没有责任与利益的相互关系（ICA v Joint Publishing [2021] HKCFI 743 at [52]–[54]）。\n⑧ Reynolds：因素 1 指控严重；因素 3 匿名来源；因素 4 没有核实；因素 7–8 晚上 6 点发到公司通用邮箱、早上 8 点刊出，并非真心求证（Yaqoob v Asia Times Online [2008] 4 HKLRD 911）；因素 9 语调定论式。\n⑨ 建议：要求撤稿、道歉及更正，商讨和解；否则起诉索取赔偿并申请禁制令。',x:'这题照老师 12 月 2 日的作业总评出：先写结论；Reynolds 要写出因素编号并套事实；“in my view” 的陷阱；ICA 案说明传统 QP 不适用于向公众发布；最后必须给实际建议，不能写「视乎法院」。'}],
+ 13:[{s:'jour',t:'Section A MC',q:'A reporter wants to report a bail hearing. Which may be published?',o:['(A) The prosecution’s reasons for opposing bail','(B) The defendant’s previous convictions','(C) The bail conditions imposed','(D) That the defendant confessed on arrest'],a:'C',x:'s.9P《刑事诉讼程序条例》第 221 章：只可报姓名、控罪、法院法官律师、是否批准保释、保释条件、押后资料。A、B、D 都不可以，还会构成藐视法庭风险。'},
+  {s:'jour',t:'Section B 问答题（按老师评分要求作答）',q:'Former teacher Mr Chan is charged with indecently assaulting a 14-year-old student. At his bail hearing in Kowloon City Magistracy, reporter Wendy films him in the court corridor on her phone. Her online report includes the prosecution’s reasons for opposing bail (he has a previous conviction for a similar offence) and names the school and the girl’s class. Wendy also finds Mr Chan’s home address through his Instagram, waits outside to photograph him, and publishes the address with the photo. Advise Wendy and her newspaper.',a:'结论先行：Wendy 可能触犯 s.7 法院录影罪；报道违反 s.9P 保释报道限制和 s.156 受害人匿名规定，并有藐视法庭风险；地址和照片涉及 PDPO DPP1(2) 及起底罪。\n① s.7《简易程序治罪条例》第 228 章：法院走廊属法院范围，录影任何人即属违法（SJ v Tang Lin Ling [2022] 4 HKLRD 1）。\n② s.9P 第 221 章：反对保释的理由及案底都不准报道。\n③ 藐视法庭：案底属严重偏见资料；套用 AG v Cheung Kim Hung 五因素（内容、距审讯时间、显眼程度、发行量、是否陪审团审讯）。\n④ s.156《刑事罪行条例》第 200 章：学校加班级足以识别 14 岁受害人 → 违法。\n⑤ PDPO：追查已知人物（Instagram、在家门外守候）属收集个人资料，有别于 Eastweek 案；偷拍属不公平收集，违反 DPP1(2)（AAB 5/2012、6/2012）；s.61 新闻豁免不包括 DPP1。\n⑥ 公开住址：若有意或罔顾是否造成指明伤害 → s.64(3A) 起底罪；s.64(4)(d) 新闻抗辩须证明公开住址符合公众利益，很难成立。\n⑦ 建议：立即删除影片、学校班级资料、住址和照片；发更正；配合律政司；内部订立法庭报道守则。',x:'老师说照片和 PDPO 是作业里最弱的部分（约三分之一同学没写）。这题一定要写「收集已知人物资料 → DPP1(2) → s.61 不豁免」三步，再加起底罪。'},
+  {s:'jour',t:'Section A MC',q:'Under the Code on Access to Information, if a department refuses a request, the requester may',o:['(A) apply for judicial review under the Code','(B) ask for an internal review and complain to the Ombudsman','(C) appeal to the Privacy Commissioner','(D) appeal to LegCo'],a:'B',x:'守则没有司法复核途径；只有内部复核和向申诉专员投诉。法律改革委员会 2018 年建议立法引入「复核 → 申诉专员 → 法院」三层，但至今未落实。'}],
+ 14:[{s:'jour',t:'Section A MC',q:'Which body has the power to interpret the National Security Law?',o:['(A) Court of Final Appeal','(B) Standing Committee of the National People’s Congress','(C) Legislative Council','(D) Committee for Safeguarding National Security'],a:'B',x:'NSL 第 65 条：解释权属全国人大常委会。第 62 条：与本地法律不一致时以国安法为准。'},
+  {s:'jour',t:'Section A MC',q:'Which is NOT one of the four NSL offences?',o:['(A) Secession','(B) Subversion','(C) Sedition','(D) Collusion with a foreign country or external elements'],a:'C',x:'国安法四罪：分裂、颠覆、恐怖活动、勾结外国势力。「煽动意图」属 2024 年《维护国家安全条例》（基本法第 23 条立法）。'}],
+ 15:[{s:'fin',t:'Quiz 1 类型 (20 marks)',q:'Sales 10,000; COGS 6,000; depreciation 1,000; interest 500; tax 25%. NFA: beginning 5,000, end 5,600. NWC: beginning 1,200, end 1,500. LTD: beginning 2,000, end 2,300. Dividends 600. Find NI, OCF, NCS, ΔNWC, CFA, CF to creditors, CF to stockholders and net new equity.',a:'EBIT = 3,000；税 = (3,000 − 500) × 25% = 625；NI = 1,875；OCF = 3,000 + 1,000 − 625 = 3,375；NCS = 5,600 − 5,000 + 1,000 = 1,600；ΔNWC = 300；CFA = 3,375 − 1,600 − 300 = 1,475；给债权人 = 500 − 300 = 200；给股东 = 1,475 − 200 = 1,275；净新股本 = 600 − 1,275 = −675（即回购股份）。',x:'按 Quiz 1 的七步顺序写。净新股本为负数表示公司回购股票。OCF 用 EBIT 加折旧减税，不是净利润。'},
+  {s:'fin',t:'Part A MC',q:'Which ratio is better than times interest earned for judging the ability to pay interest in cash?',o:['(A) Quick ratio','(B) Cash coverage ratio','(C) Debt-equity ratio','(D) Profit margin'],a:'B',x:'现金覆盖 = (EBIT + 折旧)/利息，把非现金的折旧加回去，比 TIE 更能反映现金偿付能力。'},
+  {s:'fin',t:'Ch.6 计算',q:'You borrow $100,000 at 6% a year for 5 years, repaid in equal annual payments. What is the payment?',a:'C = 100,000 × 0.06/[1 − 1.06⁻⁵] = $23,739.64。',x:'由年金现值公式反求 C。总利息 = 5 × 23,739.64 − 100,000 = $18,698.20。'}],
+ 16:[{s:'fin',t:'C1(B) 类型 (Quiz 2 Q9–11)',q:'A $1,000 par bond pays a 7% coupon semi-annually and matures in 12 years. YTM is 8%. Find the price. If the YTM rises to 9%, find the new price and the percentage change, and explain why.',a:'C = 35，r = 4%，n = 24：P = $923.77（折价，因票息率 < YTM）；YTM 9%：r = 4.5% → P = $855.05；变动 = 855.05/923.77 − 1 = −7.44%。利率上升，固定票息和面值的现值下降，所以价格下跌。',x:'半年付息三个调整：票息 ÷ 2、YTM ÷ 2、年数 × 2。百分比变动写成 新/旧 − 1。最后一句解释是得分点。'},
+  {s:'fin',t:'C1(C) 开放题',q:'Why is a 20-year bond more sensitive to interest rate changes than a 2-year bond with the same coupon?',a:'长期债券更多现金流（尤其面值）在很远的将来，折现因子对利率变动更敏感，所以利率风险更大；但敏感度随期限增加而递增得越来越慢。',x:'可再补充：票息越低越敏感；通胀预期、信用评级、流动性、税、可赎回条款等也影响价格（见资料第 Ch.7 节十点）。'}],
+ 17:[{s:'fin',t:'C1(A) 类型 (Quiz 3 Q1–2)',q:'A company just paid a dividend of $3. Dividends grow at 4% a year; the cost of equity is 10%. Estimate the fundamental price. If the market price is $48, would you buy?',a:'D₁ = 3 × 1.04 = 3.12；P₀ = 3.12/(0.10 − 0.04) = $52.00 > $48 → 被低估，买入。',x:'「just paid」= D₀，要先乘 (1 + g)。决策句：内在价值高于市价就买（预期收益率高于要求收益率）。'},
+  {s:'fin',t:'Ch.8 计算',q:'A stock sells for $40; next year’s dividend is $2 and dividends grow 6% a year. What is the required return?',a:'R = D₁/P₀ + g = 2/40 + 6% = 5% + 6% = 11%。',x:'股息率 5% + 资本利得率 6%。这也是 Ch.14 用股息增长模型估股本成本的方法。'},
+  {s:'fin',t:'Ch.8 计算（超常增长）',q:'D₀ = $1. Dividends grow 25% for 2 years, then 6% forever. R = 11%. Find P₀.',a:'D₁ = 1.25，D₂ = 1.5625，D₃ = 1.6563；P₂ = 1.6563/(0.11 − 0.06) = 33.125；P₀ = 1.25/1.11 + (1.5625 + 33.125)/1.11² = $29.28。',x:'先折现高增长期的股息，再把第 2 年末的价格 P₂（用 D₃ 算）折现回来。'}],
+ 18:[{s:'fin',t:'C2(A) 类型 (Quiz 3 Q3–4)',q:'Mutually exclusive projects, required return 10%. A: −50,000; 20,000; 20,000; 20,000; 10,000. B: −20,000; 10,000; 9,000; 8,000; 2,000. Find payback, NPV, IRR and PI, and choose.',a:'回收期：A 2.5 年，B 2.13 年；NPV：A $6,567，B $3,905；IRR：A 16.48%，B 20.56%；PI：A 1.131，B 1.195。交叉利率约 14.1% > 10% → NPV 与 IRR 排序冲突，应按 NPV 选 A。',x:'B 规模小、回本快，所以回收期、IRR、PI 都偏向 B；但互斥项目要选为股东创造更多价值的 A（NPV 较高）。写出交叉利率说明为什么冲突。'},
+  {s:'fin',t:'C2(B) 文字题',q:'Explain two problems with the IRR rule.',a:'① 非常规现金流（正负号变化多于一次）可能有多个 IRR 或没有 IRR，例如 −60、+155、−100 有 25% 和 33.33% 两个 IRR；② 互斥项目因规模或时间差异，IRR 排序可能与 NPV 相反，要求收益率低于交叉利率时出现冲突。解决：用 NPV（或 MIRR）。',x:'两点各配一个例子或交叉利率的解释，分数最稳。'}],
+ 19:[{s:'fin',t:'C3 类型 (Quiz 3 Q5)',q:'States: recession p = 0.2, return −10%; normal p = 0.5, return 8%; boom p = 0.3, return 20%. Find expected return and SD.',a:'E(R) = 0.2(−10) + 0.5(8) + 0.3(20) = 8%；σ² = 0.2(−18)² + 0.5(0)² + 0.3(12)² = 64.8 + 0 + 43.2 = 108；σ = 10.39%。',x:'方差用概率加权，不除以 n − 1。组合题记得先算每个情景的组合收益再求方差。'},
+  {s:'fin',t:'C3(B) CAPM',q:'R_f = 4%, E(R_M) = 11%, β = 1.3. The stock above has an expected return of 8%. Is it correctly priced?',a:'要求收益率 = 4 + 1.3 × (11 − 4) = 13.1%；alpha = 8 − 13.1 = −5.1% < 0 → 落在 SML 下方，被高估，应卖出或不买。',x:'老师补充讲义的比喻：工资（预期收益）低于你的要求就拒绝。预期 < 要求 → 不买。'}],
+ 20:[{s:'fin',t:'B 部分必答题 (Quiz 3 Q6–7 类型, 30%)',q:'Common stock: 4,000,000 shares at $25, β = 1.1. Preferred: 200,000 shares, 5% dividend on $50 par, price $40. Debt: 30,000 bonds, 6% coupon paid semi-annually, 10 years, $1,000 par, selling at 92% of par; YTM 7.13%. R_f = 3.5%, market risk premium 7%, tax 25%. Find the WACC.',a:'R_E = 3.5 + 1.1 × 7 = 11.2%；R_P = 2.50/40 = 6.25%；R_D(1 − t) = 7.13% × 0.75 = 5.35%；E = $100,000,000，P = $8,000,000，D = 30,000 × $920 = $27,600,000，V = $135,600,000；权重 0.7375 / 0.0590 / 0.2035；WACC = 0.7375 × 11.2 + 0.0590 × 6.25 + 0.2035 × 5.35 = 8.26 + 0.37 + 1.09 = 9.72%。',x:'照老师 CH14 投影片 AB Company 的格式六步写。注意：优先股股息 = 5% × $50 = $2.50（不是 × $100）；债务用 YTM 不用票息，并只对债务做税后调整；全部用市值。'}],
+ 21:[{s:'fin',t:'Part A MC (Quiz 3)',q:'An increase in which of the following will increase a stock’s value under the dividend growth model? I. dividend amount II. number of future dividends III. discount rate IV. growth rate',o:['(A) I and II only','(B) III and IV only','(C) I, II and IV only','(D) I, II, III and IV'],a:'C',x:'折现率上升会降低股价，所以 III 不对。'},
+  {s:'fin',t:'Part A MC (Quiz 3)',q:'Studying past stock prices to find mispriced stocks is',o:['(A) effective if the market is only semi-strong efficient','(B) ineffective even if the market is only weak-form efficient','(C) ineffective only in strong-form efficient markets','(D) always effective'],a:'B',x:'弱式有效：价格已反映过去价格信息，技术分析无效。半强式：所有公开信息；强式：包括内幕信息。'}],
+ 22:[{s:'fin',t:'考前最后一题',q:'Which discount rate should a firm use for a project much riskier than its existing operations?',a:'不能直接用公司 WACC；应按项目风险用较高的折现率（纯粹业务法或主观调整法）。',x:'用 WACC 评估所有项目会接受风险高但不划算的项目、拒绝风险低但划算的项目，公司会越来越冒险（Ch.14 SML 与 WACC）。'}]
+};
+
 const KEY='finals-plan-2026';
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
@@ -176,7 +259,15 @@ const main=its=>{const x=its.find(i=>i[4]==='x');if(x)return x[0];const c={};its
 const id=(d,k)=>d+'-'+k;
 const openK=new Set();
 const fm=t=>esc(t).replace(/\{([^}]*)\}/g,'<span class="f">$1</span>');
-function kp(d){const bl=(K[d]||[]).filter(b=>f==='all'||f==='todo'||b[0]===f);if(!bl.length)return'';return '<details class="kp" data-d="'+d+'"'+(openK.has(d)?' open':'')+'><summary>当日公式与要点</summary><div class="blk">'+bl.map(b=>'<h4 style="color:'+C[b[0]]+'">'+esc(b[1])+'</h4><ul>'+b[2].map(x=>'<li>'+fm(x)+'</li>').join('')+'</ul>').join('')+'</div></details>'}
+function kp(d){if(!K[d]&&!Q[d])return'';const n=(Q[d]||[]).length;return '<a class="golink" href="#day-'+d+'">当日公式要点与练习题<span>'+n+' 道题，含解析 →</span></a>'}
+function dayHTML(d){const i=D.findIndex(x=>x[0]===d);if(i<0)return'';const its=D[i][1];const pv=i>0?D[i-1][0]:null,nx=i<D.length-1?D[i+1][0]:null;
+ let h='<div class="dtop"><a class="back" href="#">← 返回日程</a><div class="dnav"><a href="'+(pv?'#day-'+pv:'#')+'" aria-disabled="'+(!pv)+'">‹ 前一天</a><a href="'+(nx?'#day-'+nx:'#')+'" aria-disabled="'+(!nx)+'">后一天 ›</a></div></div>';
+ h+='<h1 class="dh num">12/'+d+' 周'+wk(d)+'</h1><p class="dsub">'+[...new Set(its.map(x=>N[x[0]]))].join(' · ')+'</p><ul class="dtasks">'+its.map(x=>'<li style="border-color:'+C[x[0]]+'"><b>'+esc(x[1])+'</b> '+esc(x[2])+'</li>').join('')+'</ul>';
+ if(K[d])h+='<section class="sec"><h2>公式与要点</h2>'+K[d].map(b=>'<div class="kb" style="border-color:'+C[b[0]]+'"><h3>'+esc(b[1])+'</h3><ul>'+b[2].map(x=>'<li>'+fm(x)+'</li>').join('')+'</ul></div>').join('')+'</section>';
+ if(Q[d])h+='<section class="sec"><h2>练习题</h2><p>按期末题型和老师的评分要求出题（作者自拟，非 Moodle 原题）。先自己做，再点开答案与解析。</p>'+Q[d].map((q,k)=>'<div class="qc" style="border-left-color:'+C[q.s]+'"><div class="qt"><b style="color:'+C[q.s]+'">'+N[q.s]+'</b>'+esc(q.t)+'</div><p class="qq"><b>'+(k+1)+'.</b> '+fm(q.q)+'</p>'+(q.o?'<ul class="qo">'+q.o.map(o=>'<li>'+fm(o)+'</li>').join('')+'</ul>':'')+'<details class="qa"><summary>查看答案与解析</summary><div class="in"><p class="ans"><b>答案</b>'+fm(q.a)+'</p><p class="why"><b>解析</b>'+fm(q.x)+'</p></div></details></div>').join('')+'</section>';
+ return h}
+function route(){const m=location.hash.match(/^#day-(\d+)$/);const dvEl=document.getElementById('dv');if(m&&D.some(x=>x[0]===+m[1])){dvEl.innerHTML=dayHTML(+m[1]);dvEl.hidden=false;document.body.classList.add('dayview');window.scrollTo(0,0)}else{dvEl.hidden=true;dvEl.innerHTML='';document.body.classList.remove('dayview')}}
+window.addEventListener('hashchange',route);
 function render(){
  let tot=0,dn=0;D.forEach(([d,its])=>its.forEach((i,k)=>{tot++;if(done[id(d,k)])dn++}));
  document.getElementById('pct').textContent=Math.round(dn/tot*100)+'%';
@@ -197,13 +288,14 @@ function render(){
 }
 document.getElementById('list').addEventListener('toggle',e=>{const t=e.target;if(!t.matches||!t.matches('details.kp'))return;const n=+t.dataset.d;if(t.open)openK.add(n);else openK.delete(n)},true);
 document.getElementById('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];save();render()});
-document.getElementById('strip').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(f!=='all'){f='all';sync()}const gd=+b.dataset.go;openK.add(gd);render();const el=document.getElementById('d'+gd);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('strip').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;location.hash='day-'+b.dataset.go});
 const sync=()=>{document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));render()};
 document.getElementById('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){f=c.dataset.f;sync()}});
 let undo=null;
 document.getElementById('reset').addEventListener('click',e=>{if(undo){done=undo;undo=null;e.target.textContent='清除勾选'}else{undo=done;done={};e.target.textContent='撤销清除'}save();render()});
 render();
-if(todayD){const el=document.getElementById('d'+todayD);if(el&&todayD>6)el.scrollIntoView({block:'start'})}
+route();
+if(todayD&&!location.hash){const el=document.getElementById('d'+todayD);if(el&&todayD>6)el.scrollIntoView({block:'start'})}
 }
 </script>
 </body>
