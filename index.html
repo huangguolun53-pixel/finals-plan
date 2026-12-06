@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>期末复习日程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE everyday study tool, calm and clear
+   IDEA a printed wall revision planner: a countdown strip of days, then a list with big hanging dates
+   PICTURE the 17-day strip, each day a coloured cell by subject, exams as solid blocks, today ringed
+   COLOUR white ground, black ink; ECON blue, JOUR vermilion, FIN green; grey for rest
+   TYPE Archivo wide 800 for dates and numbers + Noto Sans SC
+   LAYOUT title row with progress, full-width strip, filter chips, then one column of day rows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#ececec);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e4e4e4,#2a2b2e);--soft:light-dark(#f5f5f3,#1a1b1e);--econ:light-dark(#1f5bd6,#6f9bff);--jour:light-dark(#d2401f,#ff7d5c);--fin:light-dark(#0e8a5a,#3fcf91);--rest:light-dark(#a3a3a3,#5a5a5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.num{font-family:Archivo,"Noto Sans SC",sans-serif;font-stretch:112%;font-weight:800;letter-spacing:-.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 18px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:900;letter-spacing:-.02em}
+.sub{margin:6px 0 0;color:var(--mute);font-size:15px}
+.prog{display:flex;align-items:end;gap:10px}
+.prog b{font-size:clamp(36px,6vw,52px);line-height:1}
+.prog span{color:var(--mute);font-size:14px;line-height:1.3;padding-bottom:4px}
+</style>
+<div class="wrap">
+<header>
+  <div><h1>期末复习日程</h1><p class="sub">12月6日 — 12月22日 · 三门考试</p></div>
+  <div class="prog"><b class="num" id="pct">0%</b><span id="cnt">已完成</span></div>
+</header>
+</div>
+
+<style>
+.strip{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:4px}
+.cell{border-radius:6px;padding:8px 4px 10px;text-align:center;background:var(--soft);cursor:pointer;border:2px solid transparent;color:var(--ink)}
+.cell .d{font-size:clamp(13px,1.9vw,20px);line-height:1}
+.cell .w{font-size:12px;color:var(--mute);margin-top:3px}
+.cell .bar{height:6px;border-radius:3px;margin-top:8px}
+.cell.exam{color:#fff}
+.cell.exam .w{color:rgba(255,255,255,.85)}
+.cell.today{border-color:var(--ink)}
+.cell.done{opacity:.45}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.exams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.ex{border-top:5px solid;padding:12px 2px 0}
+.ex h3{margin:0;font-size:17px}
+.ex .when{font-size:22px;line-height:1.2;margin:4px 0 6px}
+.ex p{margin:0;font-size:14px;color:var(--mute)}
+@media(max-width:640px){.strip{grid-template-columns:repeat(9,minmax(0,1fr))}.exams{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+  <div class="strip" id="strip"></div>
+  <div class="legend"><span><i style="background:var(--econ)"></i>ECON105</span><span><i style="background:var(--jour)"></i>JOUR204 法律</span><span><i style="background:var(--fin)"></i>FIN245</span><span>实心格 = 考试日 · 黑框 = 今天</span></div>
+  <div class="exams">
+    <div class="ex" style="border-color:var(--econ)"><h3>ECON105</h3><div class="when num">12/11 五 · 2:30pm</div><p>闭卷，考全部 W1–13。MC 20 题 + 计算 4 题 + 结构题 4 选 2。带计算器、2B 铅笔。</p></div>
+    <div class="ex" style="border-color:var(--jour)"><h3>JOUR204 法律</h3><div class="when num">12/14 一</div><p>开卷但只能带纸质资料，不能带电子设备。MC 15 题 + 1 道 problem question。时间看 Registry。</p></div>
+    <div class="ex" style="border-color:var(--fin)"><h3>FIN245</h3><div class="when num">12/22 二</div><p>开卷，任何资料，带计算器。MC 10% + Ch14 必答 30% + 3 选 2（Ch7/8、Ch9、Ch13）。时间看 Registry。</p></div>
+  </div>
+</div>
+
+<style>
+.bar2{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+.chip{font:inherit;font-size:15px;min-height:40px;padding:6px 16px;border-radius:20px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.cell:focus-visible,.ck:focus-visible{outline:3px solid var(--econ);outline-offset:2px}
+.reset{margin-left:auto;background:none;border:0;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+</style>
+<div class="bar2"><div class="wrap chips" id="chips">
+  <button class="chip" data-f="all" aria-pressed="true">全部</button>
+  <button class="chip" data-f="econ" aria-pressed="false">ECON105</button>
+  <button class="chip" data-f="jour" aria-pressed="false">JOUR204</button>
+  <button class="chip" data-f="fin" aria-pressed="false">FIN245</button>
+  <button class="chip" data-f="todo" aria-pressed="false">只看未完成</button>
+  <button class="reset" id="reset">清除勾选</button>
+</div></div>
+
+<style>
+.day{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.day.today .dt b{color:var(--econ)}
+.dt b{display:block;font-size:34px;line-height:1}
+.dt span{color:var(--mute);font-size:14px}
+.dt em{display:inline-block;font-style:normal;font-size:12px;margin-top:6px;padding:1px 8px;border-radius:10px;background:var(--ink);color:var(--bg)}
+.items{display:flex;flex-direction:column;gap:10px}
+.it{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 14px;border-radius:8px;background:var(--soft);border-left:5px solid}
+.it.examrow{color:#fff}
+.it.examrow .meta,.it.examrow .mat{color:rgba(255,255,255,.88)}
+.ck{width:24px;height:24px;margin:2px 0 0;accent-color:var(--ink);cursor:pointer}
+.meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}
+.meta .s{font-weight:700}
+.txt{font-size:16px;font-weight:500;margin:2px 0}
+.mat{font-size:14px;color:var(--mute)}
+.it.done .txt{text-decoration:line-through;opacity:.55}
+.it.warn{box-shadow:inset 0 0 0 2px var(--jour)}
+.empty{color:var(--mute);padding:40px 0;text-align:center}
+.foot{color:var(--mute);font-size:13px;padding:28px 0 48px}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);gap:10px}.dt{display:flex;align-items:baseline;gap:10px}.dt b{font-size:28px}.dt em{margin:0}}
+</style>
+<div class="wrap">
+  <div id="list"></div>
+  <p class="foot">勾选只保存在这个浏览器里。考试范围和题型来自 Moodle 上的课程页、老师公告和复习资料（12月6日查看）。</p>
+</div>
+
+<script>
+{
+const C={econ:'var(--econ)',jour:'var(--jour)',fin:'var(--fin)',rest:'var(--rest)'};
+const N={econ:'ECON105',jour:'JOUR204',fin:'FIN245',rest:'休息'};
+const W=['日','一','二','三','四','五','六'];
+const D=[
+ [6,[['econ','今晚','Exercise 2（Statistics）今晚 23:59 截止，没交的话先交','EX2 ECON105 F26','w']]],
+ [7,[['econ','上午','W1 Differentiation + W2 Optimisation：先看 Final Revision 的 key points，再闭卷做 tutorial，最后对答案','Final Revision PDF · Tutorial01–02'],['econ','下午','W3 Integration + W4 Financial Mathematics（同样方法）','Tutorial03–04'],['econ','晚上','重做今天的错题；开始写自己的公式页（闭卷要背）','']]],
+ [8,[['econ','上午','W5 Functions of Several Variables + W6 Matrix Algebra','Tutorial05–06'],['econ','下午','限时做 W1–6 Revision Exercise Set','W1-6 Revision Exercise Set'],['econ','晚上','对照答案订正 Exercise 1，错题重做','EX1 + EX1 MS']]],
+ [9,[['econ','上午','W8 Normal Distribution + W9 Estimation（练熟查统计表）','Tutorial08–09 · STATISTICAL TABLES'],['econ','下午','W10 Hypothesis Testing + W11 Chi-square Test','Tutorial10–11'],['fin','今天','Quiz 3 小组答案今天截止，确认组里已交（期末大题大多出自 Quiz 3）','Quiz 3 F26 revised','w'],['jour','晚上 7:00','Zoom 复习课（Lecture 11 Review），有录像；没空就 12/11 晚上补看','Moodle → Lecture 11 Review']]],
+ [10,[['econ','上午','W12 ANOVA & F-test + W13 Correlation','Tutorial12–13'],['econ','下午','Exercise 2 闭卷重做一遍，对答案','EX2 ECON105 F26'],['econ','晚上','Final Revision 的练习题从头做一遍，圈出不会的','Final Revision PDF（45 页）']]],
+ [11,[['econ','上午','只看公式页和错题，不学新内容；准备计算器、2B 铅笔、橡皮、笔',''],['econ','2:30–4:30pm','ECON105 期末考试','','x'],['jour','晚上','看复习课录像；读 Review Questions 两道题，弄清 problem question 怎么答','Review Questions.pdf']]],
+ [12,[['jour','上午','L1 HK Legal System + L2 Judicial System（多出在 MC）+ L3 Obscenity & Indecency','Lecture / Tutorial 1–3'],['jour','下午','L4–L5 Defamation I & II：构成要件 + 各种抗辩，整理成一页 checklist','Lecture / Tutorial 4–5 + 案例'],['jour','晚上','L6 Contempt of Court（庭审及审前报道的限制）','Lecture / Tutorial 6 + 案例']]],
+ [13,[['jour','上午','L7 Privacy + L8 Copyright','Lecture / Tutorial 7–8 + 案例'],['jour','下午','L9 Access to Information + L10 Freedom of the Press & NSL；然后限时 1 小时写 Review Q1 或 Q2','Lecture 9–10 · Review Questions'],['jour','晚上','打印笔记、各 topic checklist、关键案例（考场不能带电子设备），贴标签方便翻','','w']]],
+ [14,[['jour','考试','JOUR204 期末考试（考前只翻 checklist）','','x'],['rest','晚上','休息','']]],
+ [15,[['fin','全天','Ch1–3（财报、比率分析）+ Ch5–6（货币时间价值、DCF），主要应付 MC','CH01-2 · CH03 · CH05-6 PPT']]],
+ [16,[['fin','全天','Ch7 债券：定价、YTM；Quiz 2 Q9–11；整理「影响债券价格的因素」（开放题）','CH07 PPT · Quiz 2 solutions']]],
+ [17,[['fin','全天','Ch8 股票估值（DDM）：Quiz 3 Q1–2','CH08 PPT · Quiz 3']]],
+ [18,[['fin','全天','Ch9 NPV / IRR：Quiz 3 Q3–4；非常规现金流的 IRR 问题、互斥项目','CH09 PPT · Quiz 3']]],
+ [19,[['fin','全天','Ch12–13：期望收益、方差/标准差、CAPM；Quiz 3 Q5','CH12 · CH13 PPT · Ch.13 supplement']]],
+ [20,[['fin','全天','Ch14（必答题 30%）：Quiz 3 Q6–7 做两遍','CH14 PPT · Quiz 3']]],
+ [21,[['fin','全天','限时模拟：1 道必答 + 3 选 2；整理开卷资料（打印 PPT、Quiz 1–3 解答、公式页，贴标签）','Quiz 1–3 solutions · 全部 PPT']]],
+ [22,[['fin','考试','FIN245 期末考试（带计算器）','','x']]]
+];
+const KEY='finals-plan-2026';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+let f='all';
+const now=new Date();const todayD=(now.getFullYear()===2026&&now.getMonth()===11)?now.getDate():0;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const wk=d=>W[new Date(2026,11,d).getDay()];
+const main=its=>{const x=its.find(i=>i[4]==='x');if(x)return x[0];const c={};its.forEach(i=>{if(i[0]!=='rest')c[i[0]]=(c[i[0]]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'rest'};
+const id=(d,k)=>d+'-'+k;
+function render(){
+ let tot=0,dn=0;D.forEach(([d,its])=>its.forEach((i,k)=>{tot++;if(done[id(d,k)])dn++}));
+ document.getElementById('pct').textContent=Math.round(dn/tot*100)+'%';
+ document.getElementById('cnt').innerHTML='已完成<br>'+dn+' / '+tot+' 项';
+ document.getElementById('strip').innerHTML=D.map(([d,its])=>{
+  const m=main(its),ex=its.some(i=>i[4]==='x'),all=its.every((i,k)=>done[id(d,k)]);
+  const subs=[...new Set(its.map(i=>i[0]))];
+  const bar=subs.length>1?'linear-gradient(90deg,'+subs.map((s,j)=>C[s]+' '+(j*100/subs.length)+'% '+((j+1)*100/subs.length)+'%').join(',')+')':C[m];
+  return '<button class="cell'+(ex?' exam':'')+(d===todayD?' today':'')+(all?' done':'')+'" data-go="'+d+'" style="'+(ex?'background:'+C[m]:'')+'" aria-label="12月'+d+'日"><div class="d num">'+d+'</div><div class="w">'+(ex?'考试':wk(d))+'</div>'+(ex?'':'<div class="bar" style="background:'+bar+'"></div>')+'</button>'}).join('');
+ const rows=D.map(([d,its])=>{
+  const vis=its.map((i,k)=>[i,k]).filter(([i,k])=>(f==='all'||f==='todo'||i[0]===f)&&(f!=='todo'||!done[id(d,k)]));
+  if(!vis.length)return'';
+  const left=17-1-(22-d);
+  return '<section class="day'+(d===todayD?' today':'')+'" id="d'+d+'"><div class="dt"><b class="num">12/'+d+'</b><span>周'+wk(d)+'</span>'+(d===todayD?' <em>今天</em>':'')+'</div><div class="items">'+vis.map(([i,k])=>{
+   const ex=i[4]==='x',on=!!done[id(d,k)];
+   return '<label class="it'+(ex?' examrow':'')+(i[4]==='w'?' warn':'')+(on?' done':'')+'" style="border-color:'+C[i[0]]+(ex?';background:'+C[i[0]]:'')+'"><input type="checkbox" class="ck" id="c'+id(d,k)+'" data-k="'+id(d,k)+'"'+(on?' checked':'')+'><div><div class="meta"><span class="s" style="'+(ex?'':'color:'+C[i[0]])+'">'+N[i[0]]+'</span><span>'+esc(i[1])+'</span></div><div class="txt">'+esc(i[2])+'</div>'+(i[3]?'<div class="mat">'+esc(i[3])+'</div>':'')+'</div></label>'}).join('')+'</div></section>'}).join('');
+ document.getElementById('list').innerHTML=rows||'<p class="empty">这一类全部完成了</p>';
+}
+document.getElementById('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];save();render()});
+document.getElementById('strip').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(f!=='all'){f='all';sync()}const el=document.getElementById('d'+b.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
+const sync=()=>{document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));render()};
+document.getElementById('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){f=c.dataset.f;sync()}});
+let undo=null;
+document.getElementById('reset').addEventListener('click',e=>{if(undo){done=undo;undo=null;e.target.textContent='清除勾选'}else{undo=done;done={};e.target.textContent='撤销清除'}save();render()});
+render();
+if(todayD){const el=document.getElementById('d'+todayD);if(el&&todayD>6)el.scrollIntoView({block:'start'})}
+}
+</script>
+</body>
+</html>
