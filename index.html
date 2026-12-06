@@ -102,6 +102,17 @@ h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:900;lett
 .mat{font-size:14px;color:var(--mute)}
 .it.done .txt{text-decoration:line-through;opacity:.55}
 .it.warn{box-shadow:inset 0 0 0 2px var(--jour)}
+.kp{margin-top:4px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+.kp summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.kp summary::-webkit-details-marker{display:none}
+.kp summary::after{content:'展开 ▾';font-weight:500;font-size:13px;color:var(--mute)}
+.kp[open] summary::after{content:'收起 ▴'}
+.kp summary:focus-visible{outline:3px solid var(--econ);outline-offset:2px}
+.kp .blk{padding:0 14px 14px}
+.kp h4{margin:12px 0 6px;font-size:14px}
+.kp ul{margin:0;padding-left:20px}
+.kp li{margin:3px 0;font-size:14.5px;line-height:1.5}
+.kp .f{font-family:"Cambria Math",Cambria,Georgia,serif;background:var(--soft);padding:1px 5px;border-radius:4px;white-space:normal}
 .empty{color:var(--mute);padding:40px 0;text-align:center}
 .foot{color:var(--mute);font-size:13px;padding:28px 0 48px}
 @media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);gap:10px}.dt{display:flex;align-items:baseline;gap:10px}.dt b{font-size:28px}.dt em{margin:0}}
@@ -135,6 +146,25 @@ const D=[
  [21,[['fin','全天','限时模拟：1 道必答 + 3 选 2；整理开卷资料（打印 PPT、Quiz 1–3 解答、公式页，贴标签）','Quiz 1–3 solutions · 全部 PPT']]],
  [22,[['fin','考试','FIN245 期末考试（带计算器）','','x']]]
 ];
+const K={
+ 6:[['econ','Exercise 2 覆盖的统计公式（交作业时顺手过一遍）',['标准化 {z = (x − μ)/σ}；均值标准误 {SE = σ/√n}','均值置信区间 {x̄ ± z·σ/√n}；比例置信区间 {p̂ ± z·√(p̂(1−p̂)/n)}','检验统计量 {z = (x̄ − μ₀)/(σ/√n)}，σ 未知小样本用 {t = (x̄ − μ₀)/(s/√n)}，自由度 n − 1']]],
+ 7:[['econ','W1 求导',['幂函数 {(xⁿ)′ = nxⁿ⁻¹}；常数求导为 0','乘法 {(fg)′ = f′g + fg′}；除法 {(f/g)′ = (f′g − fg′)/g²}（顺序别反）','链式 {[f(g(x))]′ = f′(g(x))·g′(x)}；{(eˣ)′ = eˣ}，{(ln x)′ = 1/x}','{MC = dTC/dQ}，{MR = dTR/dQ}；{AC = TC/Q}（平均 ≠ 边际）；固定成本求导为 0','价格弹性 {E = (dQ/dP)·(P/Q)}：|E| < 1 缺乏弹性，涨价收入增加；|E| > 1 富有弹性']],['econ','W2 最优化',['驻点：{f′(x) = 0}；{f″ < 0} 最大值，{f″ > 0} 最小值（二阶检验单独给分，必须写）','利润 {π = TR − TC}；最大化 {MR = MC}，再检查 {π″ < 0}；价格代回需求曲线','TR 最大：{MR = 0}；AC 最小：{dAC/dQ = 0}，此时 {MC = AC}']],['econ','W3 积分',['{∫xⁿdx = xⁿ⁺¹/(n+1) + C}（n ≠ −1）；{∫(1/x)dx = ln x + C}；{∫eˣdx = eˣ + C}','定积分 {∫ₐᵇ f(x)dx = F(b) − F(a)}','由 MC 求 TC：{TC = ∫MC dQ + 固定成本}；产量从 a 到 b 的总成本增加 {∫ₐᵇ MC dQ}']],['econ','W4 金融数学',['复利 {FV = PV(1 + r)ᵗ}；现值 {PV = FV/(1 + r)ᵗ}；单利 {FV = PV(1 + rt)}','m 次复利 {FV = PV(1 + r/m)ᵐᵗ}；连续复利 {FV = PVeʳᵗ}；实际年利率 {(1 + r/m)ᵐ − 1}','年金现值 {PV = C[1 − (1 + r)⁻ⁿ]/r}；NPV = 各期现值之和 − 成本，> 0 则投资','直线折旧：每年 {(成本 − 残值)/年限}；账面值 = 成本 − 累计折旧']]],
+ 8:[['econ','W5 多元函数',['偏导：对 x 求导时 y 当常数；二阶偏导 {zₓₓ, z_yy, zₓy = z_yx}（交叉偏导相等）','边际产量 {MPK = ∂Q/∂K}，{MPL = ∂Q/∂L}','拉格朗日：{L = f(x,y) + λ[约束常数 − g(x,y)]}，令 {∂L/∂x = ∂L/∂y = ∂L/∂λ = 0}','λ 的含义：约束放宽 1 单位（多 1 元预算），最大值约增加 λ（要写一句话解释）']],['econ','W6 矩阵',['加减同位置相加；乘法 {(行 × 列)}，内维相同才能乘，一般 {AB ≠ BA}','2×2 行列式 {ad − bc}；逆矩阵 {A⁻¹ = (1/det)·[[d, −b], [−c, a]]}，det = 0 无逆','3×3 行列式：按第一行展开（代数余子式，正负号 + − +）','解方程组 {AX = B ⇒ X = A⁻¹B}；或克莱姆法则 {x = det(Aₓ)/det(A)}']]],
+ 9:[['econ','W8 正态分布',['{z = (x − μ)/σ}；表格给的是 0 到 z 的面积','右尾 {= 0.5 − 面积}；同侧两点相减，跨均值两侧相加；先画图再算','前 x% 分界：{x = μ + zσ}（10% 用 1.282，5% 用 1.645）；经验法则 68–95–99.7']],['econ','W9 估计',['{SE = σ/√n}；95% 用 1.96，99% 用 2.576，90% 用 1.645','σ 未知小样本：{x̄ ± t·s/√n}，自由度 n − 1','比例：{p̂ ± z√(p̂(1−p̂)/n)}；两均值差：{(x̄₁ − x̄₂) ± z√(σ₁²/n₁ + σ₂²/n₂)}','置信水平越高区间越宽；n 越大区间越窄']],['econ','W10 假设检验（五步）',['① 写 H₀、H₁ ② α 与检验类型 ③ 临界值 ④ 检验统计量 ⑤ 结论（用题目情境写）','「不同 / 偏离」双尾；「多于 / 不超过 / 至少」单尾；声称「不超过」放在 H₀','合并方差 t 检验：{s_p² = [(n₁−1)s₁² + (n₂−1)s₂²]/(n₁+n₂−2)}，{t = (x̄₁ − x̄₂)/√(s_p²(1/n₁ + 1/n₂))}','第一类错误：拒绝真的 H₀（概率 α）；第二类：没拒绝假的 H₀（β）']],['econ','W11 卡方检验',['{χ² = Σ(O − E)²/E}；永远右尾','拟合优度：自由度 {k − 1}；独立性：{E = 行合计 × 列合计 ÷ 总数}，自由度 {(r − 1)(c − 1)}']],['fin','Quiz 3 今天截止',['确认组里已交；记得留一份完整解答，期末大题直接出自 Quiz 3']]],
+ 10:[['econ','W12 方差分析与 F 检验',['ANOVA 表：来源 | SS | 自由度 | MS | F；{MS = SS/df}','单因素：组间 {df = k − 1}，组内 {df = n − k}；{F = MSB/MSW}；解释比例 {SSB/SST}','双因素：A、B、交互 AB 各自 {F = MS/MSE}，各对应自己的自由度','两总体方差 F 检验：{F = s₁²/s₂²}（大的放分子），自由度 {(n₁ − 1, n₂ − 1)}']],['econ','W13 相关分析',['{r = Sₓy/√(SₓₓS_yy)}；{r²} = 可解释的变异比例','检验 ρ = 0：{t = r√(n − 2)/√(1 − r²)}，自由度 {n − 2}','相关不等于因果；r = 0 只说明没有线性关系']]],
+ 11:[['econ','考前 10 分钟清单',['计算器、2B 铅笔、橡皮、笔、学生证','选择题全做；Part II 只做两题（只批改先作答的两题）','每题写公式 → 代数字 → 答案；没有过程最多拿一半分']],['jour','今晚：问答题怎么答',['先写结论：每个当事人有什么责任、哪些抗辩不成立','逐个议题：法律依据 → 套用事实 → 结论；每个被告分开写','最后给实际建议：撤稿、道歉更正、和解']]],
+ 12:[['jour','L1–L2 选择题要点',['法律渊源：基本法、普通法、衡平法、成文法、附件三全国性法律；条约须本地立法才生效','陪审团只在原讼法庭；区域法院最高判 7 年、无陪审团；所有刑事案件从裁判法院开始','刑事：毫无合理疑点；民事（含诽谤）：相对可能性（盖然率）']],['jour','L3 淫秽及不雅（第 390 章）',['s.2：淫秽 = 不宜向任何人发布；不雅 = 不宜向未满 18 岁人士发布','s.8：第 I 类自由发布；第 II 类不雅，须密封包装加警告（s.24(1)）；第 III 类淫秽，禁止发布','s.10 考虑因素：社会公认标准、整体主要效果、读者群年龄、展示地点、是否有正当目的还是掩饰','只是管有不犯法；s.28 公益抗辩；Three Weekly 案：可考虑私隐与尊严']],['jour','L4–L5 诽谤',['步骤：诽谤性含义 → 指向原告 → 发布 → 抗辩 → 补救','测试：会否令社会上正常思考的人看低原告；原告不需证明意图、失实或损失','重复规则：转述他人指控 = 自己作出（Flood 案）','抗辩：属实（核心指控须属实）；绝对特权（立法会内发言、法庭报道 s.13 须公平准确且同时发布）；有限度特权（有恶意即失去）；Reynolds；公允评论（Cheng v Tse 五要件）','Reynolds 十个因素：指控严重性、事情性质、消息来源、核实、资料状况、急切性、有否向原告求证、是否刊出原告说法、语调、时机']]],
+ 13:[['jour','L6 藐视法庭与报道限制',['Cheung Kim Hung 五因素：内容、距开审远近、显眼程度、发行量、是否陪审团审讯','禁止：认罪供词、案底、评论被告品格或案情；s.7 第 228 章禁止在法院范围内录音录影','保释 s.9P 第 221 章：只可报姓名、控罪、法院法官律师、是否获保释、条件、押后','性罪行受害人 s.156 第 200 章：不得披露可识别身份的资料；少年犯 s.20A 第 226 章']],['jour','L7 私隐',['香港没有一般私隐权；BORO 只约束政府','保障资料原则：DPP1 收集须公平；DPP3 不得用于新目的；s.61 新闻豁免不包括 DPP1','起底 s.64(3A) 罚 10 万元、监禁 2 年；(3C) 造成伤害罚 100 万元、监禁 5 年；新闻抗辩 s.64(4)(d)','Eastweek：未被识别的人不算收集个人资料；偷拍已知人物 = 不公平收集（AAB 5/2012、6/2012）']],['jour','L8–L10',['版权：作者终身 + 50 年；雇员作品归雇主（s.14）；s.39(4) 公平处理四因素；s.39A 戏仿','公开资料守则：10 天回复，最迟 21 天（特殊情况 51 天）；向申诉专员投诉','国安法四罪：分裂、颠覆、恐怖活动、勾结外国势力；Lai Chee Ying 案']]],
+ 14:[['jour','考场答题模板',['① 结论 ② BL27 / BORO16 新闻自由及其合法限制 ③ 逐个议题分析 ④ 逐个被告 ⑤ 补救与建议','只带纸质资料；先查议题对照表']]],
+ 15:[['fin','Ch.1–3',['{OCF = EBIT + 折旧 − 税}；{NCS = 期末 NFA − 期初 NFA + 折旧}；{ΔNWC = NWC末 − NWC初}','{CFA = OCF − NCS − ΔNWC = 给债权人现金流 + 给股东现金流}','速动比率 {(CA − 存货)/CL}；TIE {EBIT/利息}；现金覆盖 {(EBIT + 折旧)/利息}','杜邦：{ROE = 利润率 × 总资产周转率 × 权益乘数}']],['fin','Ch.5–6',['{FV = PV(1 + r)ᵗ}；{t = ln(FV/PV)/ln(1 + r)}；{r = (FV/PV)^(1/t) − 1}','年金 {PVA = C[1 − (1 + r)⁻ᵗ]/r}；永续年金 {C/r}；即付年金 × (1 + r)','{EAR = (1 + APR/m)ᵐ − 1}']]],
+ 16:[['fin','Ch.7 债券',['{P = C[1 − (1 + r)⁻ᵗ]/r + F/(1 + r)ᵗ}；半年付息：票息 ÷ 2、YTM ÷ 2、年数 × 2','Quiz 2：Q9 $944.39；Q10 $1,146.58；Q11 $897.72 → $925.49（+3.09%）','开放题要点：利率与价格反向；期限越长、票息越低越敏感；通胀、信用风险、流动性、税、可赎回/可回售/可转换条款']]],
+ 17:[['fin','Ch.8 股票',['{P₀ = D₁/(R − g) = D₀(1 + g)/(R − g)}，要求 g < R','Quiz 3：Q1 $78.18 > $76 买入；Q2 $63.60 < $65 不买','{R = D₁/P₀ + g}（股息率 + 资本利得率）；超常增长：先折现高增长期股息，再加 {Pₜ = Dₜ₊₁/(R − g)} 的现值']]],
+ 18:[['fin','Ch.9 投资决策',['{NPV = Σ CFₜ/(1 + r)ᵗ − 成本}；IRR：使 NPV = 0 的折现率；{PI = 未来现金流现值/成本}','回收期 = 收回前一年 + 未收回金额 / 当年现金流','互斥项目按 NPV 选；交叉利率 = 两项目现金流差额的 IRR','非常规现金流可能有多个 IRR（例：−60、155、−100 → 25% 和 33.33%）','Quiz 3：Q3 选 A（NPV 68,284）；Q4 选 X（NPV 73,802）']]],
+ 19:[['fin','Ch.12–13 风险与收益',['{E(R) = Σpᵢ Rᵢ}；{σ² = Σpᵢ[Rᵢ − E(R)]²}','组合：先算每个情景的组合收益，再求方差（不能直接加权平均方差）','CAPM：{E(R) = R_f + β[E(R_M) − R_f]}；alpha = 预期 − 要求，> 0 被低估','Quiz 3 Q5：E(R_A) 10.85%，E(R_B) 5.70%，E(R_P) 7.348%，σ_P 21.23%；A 被低估、B 被高估']]],
+ 20:[['fin','Ch.14 WACC 六步（必答题 30%）',['① {R_E = R_f + β × MRP} ② {R_P = D/P₀} ③ {R_D × (1 − T)}（用 YTM，不是票息）','④ 市值：E = 股数 × 股价；P = 优先股数 × 价格；D = 债券数 × 债券价格 ⑤ 权重 ⑥ 加总','{WACC = (E/V)R_E + (P/V)R_P + (D/V)R_D(1 − T)}','Quiz 3：Q6 = 10.86%；Q7 = 9.63%']]],
+ 21:[['fin','考前检查',['计算器的 ln、xʸ 键；资料按章节贴标签','D₀ 还是 D₁；用市值不用账面值；只有债务成本要税后']]],
+ 22:[['fin','考场顺序',['先做 B 部分必答的 WACC，再在 C 里三选二（Ch.9 和 Ch.13 最机械）','每题写结论句：买或不买、接受或拒绝、选哪个项目']]]
+};
 const KEY='finals-plan-2026';
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
@@ -144,6 +174,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const wk=d=>W[new Date(2026,11,d).getDay()];
 const main=its=>{const x=its.find(i=>i[4]==='x');if(x)return x[0];const c={};its.forEach(i=>{if(i[0]!=='rest')c[i[0]]=(c[i[0]]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'rest'};
 const id=(d,k)=>d+'-'+k;
+const openK=new Set();
+const fm=t=>esc(t).replace(/\{([^}]*)\}/g,'<span class="f">$1</span>');
+function kp(d){const bl=(K[d]||[]).filter(b=>f==='all'||f==='todo'||b[0]===f);if(!bl.length)return'';return '<details class="kp" data-d="'+d+'"'+(openK.has(d)?' open':'')+'><summary>当日公式与要点</summary><div class="blk">'+bl.map(b=>'<h4 style="color:'+C[b[0]]+'">'+esc(b[1])+'</h4><ul>'+b[2].map(x=>'<li>'+fm(x)+'</li>').join('')+'</ul>').join('')+'</div></details>'}
 function render(){
  let tot=0,dn=0;D.forEach(([d,its])=>its.forEach((i,k)=>{tot++;if(done[id(d,k)])dn++}));
  document.getElementById('pct').textContent=Math.round(dn/tot*100)+'%';
@@ -159,11 +192,12 @@ function render(){
   const left=17-1-(22-d);
   return '<section class="day'+(d===todayD?' today':'')+'" id="d'+d+'"><div class="dt"><b class="num">12/'+d+'</b><span>周'+wk(d)+'</span>'+(d===todayD?' <em>今天</em>':'')+'</div><div class="items">'+vis.map(([i,k])=>{
    const ex=i[4]==='x',on=!!done[id(d,k)];
-   return '<label class="it'+(ex?' examrow':'')+(i[4]==='w'?' warn':'')+(on?' done':'')+'" style="border-color:'+C[i[0]]+(ex?';background:'+C[i[0]]:'')+'"><input type="checkbox" class="ck" id="c'+id(d,k)+'" data-k="'+id(d,k)+'"'+(on?' checked':'')+'><div><div class="meta"><span class="s" style="'+(ex?'':'color:'+C[i[0]])+'">'+N[i[0]]+'</span><span>'+esc(i[1])+'</span></div><div class="txt">'+esc(i[2])+'</div>'+(i[3]?'<div class="mat">'+esc(i[3])+'</div>':'')+'</div></label>'}).join('')+'</div></section>'}).join('');
+   return '<label class="it'+(ex?' examrow':'')+(i[4]==='w'?' warn':'')+(on?' done':'')+'" style="border-color:'+C[i[0]]+(ex?';background:'+C[i[0]]:'')+'"><input type="checkbox" class="ck" id="c'+id(d,k)+'" data-k="'+id(d,k)+'"'+(on?' checked':'')+'><div><div class="meta"><span class="s" style="'+(ex?'':'color:'+C[i[0]])+'">'+N[i[0]]+'</span><span>'+esc(i[1])+'</span></div><div class="txt">'+esc(i[2])+'</div>'+(i[3]?'<div class="mat">'+esc(i[3])+'</div>':'')+'</div></label>'}).join('')+kp(d)+'</div></section>'}).join('');
  document.getElementById('list').innerHTML=rows||'<p class="empty">这一类全部完成了</p>';
 }
+document.getElementById('list').addEventListener('toggle',e=>{const t=e.target;if(!t.matches||!t.matches('details.kp'))return;const n=+t.dataset.d;if(t.open)openK.add(n);else openK.delete(n)},true);
 document.getElementById('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];save();render()});
-document.getElementById('strip').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(f!=='all'){f='all';sync()}const el=document.getElementById('d'+b.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('strip').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(f!=='all'){f='all';sync()}const gd=+b.dataset.go;openK.add(gd);render();const el=document.getElementById('d'+gd);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
 const sync=()=>{document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));render()};
 document.getElementById('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){f=c.dataset.f;sync()}});
 let undo=null;
