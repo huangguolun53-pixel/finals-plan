@@ -113,6 +113,13 @@ h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:900;lett
 .kp ul{margin:0;padding-left:20px}
 .kp li{margin:3px 0;font-size:14.5px;line-height:1.5}
 .kp .f{font-family:"Cambria Math",Cambria,Georgia,serif;background:var(--soft);padding:1px 5px;border-radius:4px;white-space:normal}
+.day{cursor:pointer;border-radius:12px;padding-left:10px;padding-right:10px;margin:0 -10px;transition:background .15s}
+.day:hover{background:var(--soft)}
+.day:hover .it{background:var(--bg)}
+.day:focus-visible{outline:3px solid var(--econ);outline-offset:2px}
+.day:hover .dt b{text-decoration:underline;text-underline-offset:6px}
+.dt::after{content:'点击查看 →';display:block;font-size:13px;color:var(--mute);margin-top:8px}
+.it{cursor:pointer}
 .golink{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;background:var(--bg)}
 .golink span{font-weight:500;font-size:13px;color:var(--mute)}
 .golink:hover{border-color:var(--ink)}
@@ -281,12 +288,14 @@ function render(){
   const vis=its.map((i,k)=>[i,k]).filter(([i,k])=>(f==='all'||f==='todo'||i[0]===f)&&(f!=='todo'||!done[id(d,k)]));
   if(!vis.length)return'';
   const left=17-1-(22-d);
-  return '<section class="day'+(d===todayD?' today':'')+'" id="d'+d+'"><div class="dt"><b class="num">12/'+d+'</b><span>周'+wk(d)+'</span>'+(d===todayD?' <em>今天</em>':'')+'</div><div class="items">'+vis.map(([i,k])=>{
+  return '<section class="day'+(d===todayD?' today':'')+'" id="d'+d+'" data-day="'+d+'" tabindex="0" role="link" aria-label="打开 12月'+d+'日 的要点与练习"><div class="dt"><b class="num">12/'+d+'</b><span>周'+wk(d)+'</span>'+(d===todayD?' <em>今天</em>':'')+'</div><div class="items">'+vis.map(([i,k])=>{
    const ex=i[4]==='x',on=!!done[id(d,k)];
-   return '<label class="it'+(ex?' examrow':'')+(i[4]==='w'?' warn':'')+(on?' done':'')+'" style="border-color:'+C[i[0]]+(ex?';background:'+C[i[0]]:'')+'"><input type="checkbox" class="ck" id="c'+id(d,k)+'" data-k="'+id(d,k)+'"'+(on?' checked':'')+'><div><div class="meta"><span class="s" style="'+(ex?'':'color:'+C[i[0]])+'">'+N[i[0]]+'</span><span>'+esc(i[1])+'</span></div><div class="txt">'+esc(i[2])+'</div>'+(i[3]?'<div class="mat">'+esc(i[3])+'</div>':'')+'</div></label>'}).join('')+kp(d)+'</div></section>'}).join('');
+   return '<div class="it'+(ex?' examrow':'')+(i[4]==='w'?' warn':'')+(on?' done':'')+'" style="border-color:'+C[i[0]]+(ex?';background:'+C[i[0]]:'')+'"><input type="checkbox" class="ck" id="c'+id(d,k)+'" data-k="'+id(d,k)+'"'+(on?' checked':'')+'><div><div class="meta"><span class="s" style="'+(ex?'':'color:'+C[i[0]])+'">'+N[i[0]]+'</span><span>'+esc(i[1])+'</span></div><div class="txt">'+esc(i[2])+'</div>'+(i[3]?'<div class="mat">'+esc(i[3])+'</div>':'')+'</div></div>'}).join('')+kp(d)+'</div></section>'}).join('');
  document.getElementById('list').innerHTML=rows||'<p class="empty">这一类全部完成了</p>';
 }
 document.getElementById('list').addEventListener('toggle',e=>{const t=e.target;if(!t.matches||!t.matches('details.kp'))return;const n=+t.dataset.d;if(t.open)openK.add(n);else openK.delete(n)},true);
+document.getElementById('list').addEventListener('click',e=>{if(e.target.closest('input.ck,a'))return;const sec=e.target.closest('section.day');if(sec)location.hash='day-'+sec.dataset.day});
+document.getElementById('list').addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('section.day'))return;location.hash='day-'+e.target.dataset.day});
 document.getElementById('list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];save();render()});
 document.getElementById('strip').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;location.hash='day-'+b.dataset.go});
 const sync=()=>{document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));render()};
